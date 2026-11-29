@@ -128,6 +128,15 @@ docs/              相关工作、CoALA 对照
 - **2026-11-29** — [E061](experiments/E061-empty-result-bm25-fallback/README.md)：**Works**（内部小样本）。空榜词法补召离线 Top5 约 +4.6 个百分点，逐题零退步。小范围已读回影子配置，实返收益待验。
 - **2026-11-29** — [E062](experiments/E062-real-query-benchmark/README.md)：**Works**（内部小样本）。固定真实问题分层、逐题金标和配对门槛。线上探针基线 Top1 约 43%、Top5 约 80%。
 - **2026-11-29** — [更新路线图](plans/team-memory-quality/README.md)。先验证空结果补召上线与推广，再提高首位命中，随后试验带事实、对象、出处和时间的结构化关系。
+- **2026-11-29** — [E063](experiments/E063-bm25-adoption-drop-attribution/README.md)：**Works**（内部小样本）。关键词融合 48 小时搜索加权采纳骤降主要源于周末超重低采纳长程会话占比激增（辛普森悖论）、正常周末回落及已合并个人笔记继续置顶 72 小时；会话等权口径与上周同周末仅差约一至两个百分点。离线扫参选出高置信向量保护门控作为默认关闭预案。
+- **2026-11-29** — [E064](experiments/E064-merged-note-fix-and-bm25-gate/README.md)：**Works**（内部小样本）。上线已合并个人笔记过滤与槽位保护修复，自然流量中旧笔记占首位比例由约三成降至 0%。同版合入默认关闭的关键词融合高置信保护门控，三套冻结评测集离线复算零新增退步。
+- **2026-11-29** — [E065](experiments/E065-shadow-guard-and-dual-rrf-shutdown/README.md)：**Does not work**（内部小样本）。外部仓守卫在影子期因短缓存同步回源拖慢超半数自然请求（P50 约增百毫秒），且纯正则误杀超六成；双路检索因客户端未透传原始问法零自然触发。两开关已在线关停，日志归零且同窗延迟明显回落。
+- **2026-11-29** — [E066](experiments/E066-top1-rule-rerank-ablation/README.md)：**Does not work**（内部小样本）。来源去重、技术标识补末槽与正文证据段重排及其组合共六臂离线消融全部未过线：前两臂零触发，证据段重排在留出集和独立留出集均引入逐题退步。
+- **2026-11-29** — [E067](experiments/E067-typed-relation-pilot-and-ingest/README.md)：**Inconclusive**（内部小样本）。有类型关系离线消歧仅在定向标注切片救回首位，范围外与独立留出零救回且各有首位退步，日期有效期正例为空。暂缓接入排序，改为仅在单范围上线一周入库结构化关系元数据试点。
+- **2026-11-29** — [E069](experiments/E069-postdeploy-live-retrieval-recheck/README.md)：**Works**（内部小样本）。发版与双影子关停后线上只读配对复测：常驻真实题集 Top1/Top5 与空结果率持平、Top3 略升，独立参考集检索完全持平，自然流量旧笔记首位占比归零；答题与云端评测因只读约束未重跑。
+- **2026-11-29** — [E070](experiments/E070-memory-use-guidance-48h/README.md)：**Inconclusive**（内部小样本）。记忆使用规则上线 48 小时未见新证实的团队记忆偏航或拒用后仍检索反例，会话等权采纳与上周同星期几乎持平；受周末会话构成与混杂影响无法单独归因，维持现有规则。
+- **2026-11-30** — [E068](experiments/E068-pre-fusion-pool-snapshot/README.md)：**Inconclusive**（内部小样本）。落地融合前候选池异步采样埋点（仅存查询哈希与候选结构元数据）及零模型离线分析框架，模拟自检全过；全范围默认一成写日志采样进入灰度推进，真实线上入池上限待全量后回收。
+- **2026-11-30** — [E071](experiments/E071-ingest-gate-evidence-24h/README.md)：**Inconclusive**（内部小样本）。补引上层会话证据的入库准入修复上线 24 小时进程稳定、数十次候选进入补证回流且硬拦大幅减少，但上游外部调用失败仍占主因且暂无法直接关联最终成页版本，保留运行继续观察。
 
 ## 数据政策
 
