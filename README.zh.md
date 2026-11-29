@@ -114,13 +114,20 @@ docs/              相关工作、CoALA 对照
 - **2026-11-29** — [E049](experiments/E049-entity-index-two-stage/README.md)：**Does not work**（内部小样本）。对线上前五未找齐题，前 2 叶 × 每叶前 2 页理论上可带回约 21% 题的全部缺页，但相对原有前 30 候选，仅约 2% 的题新增可补全；放宽到 8 叶 × 5 页，两项比例分别约 53% 和 9%。锁定配置的救回与退步相当，两种候选基线的前五找齐差值置信区间均跨零。实体候选扩张未过线。后续规则池内重排也未救回，见 [E053](experiments/E053-rule-based-in-pool-reranking/README.md)。
 - **2026-11-29** — [E050](experiments/E050-targeted-event-boost-after-cooling/README.md)：**Inconclusive**（内部小样本）。只移除冷藏页后，最激进配置下留出题前五的单次非金标事件占槽减少约 20%，全局抬权仍会挤占可复用结果。按问法意图触发无找齐增益；按事件页质量分层抬权并保留事件上限 2，留出题前五整组找齐提高约 0.7 个百分点（配对 95% 区间 0 至 +2.2 个百分点）。仅保留为离线影子候选，暂不启用。
 - **2026-11-29** — [E051](experiments/E051-question-and-scope-enrichment/README.md)：**Works**（内部小样本，离线回放）。已有页补常见问法和适用范围，前五整组找齐约 +4.9 个百分点（配对 95% 区间 +1.5 至 +8.6）；仅用同版正文约 +2.8 个百分点。独立金标与错页率持平，待新留出复验。
-- **2026-11-29** — 记录[源码与论文精读](docs/agent-memory-deep-reading.md)和[实体治理综合分析](essays/07-typed-memory.md)。[里程碑](plans/team-memory-quality/README.md)优先按真实漏题定点补内容；遇到仍可复现的池内漏题再评估模型重排。类型和版本字段支撑明确时间／版本查询与实体下钻。
+- **2026-11-29** — 记录[源码与论文精读](docs/agent-memory-deep-reading.md)和[实体治理综合分析](essays/07-typed-memory.md)。当时先按真实漏题定点补内容；遇到仍可复现的池内漏题再评估模型重排。类型和版本字段支撑明确时间／版本查询与实体下钻。
 - **2026-11-29** — [E052](experiments/E052-targeted-content-enrichment-live/README.md)：**Works**（内部小样本，线上写前后对照）。定点补内容后，可计分留出题前五整组找齐约 +5.6 个百分点，整题零退步。第二轮仅离线约 +1.4 个百分点（配对 95% 区间 0 至 +3.6）。
 - **2026-11-29** — [E053](experiments/E053-rule-based-in-pool-reranking/README.md)：**Does not work**（内部小样本）。锁定的子问补证及同版正文证据段重排，在两套基线的留出题均零救回。
 - **2026-11-29** — [E054](experiments/E054-entity-drilldown-navigation/README.md)：**Inconclusive**（内部小样本，导航回放）。额外读至多十页，固定金标的整组找齐约 +8.6 个百分点；只补齐当轮仍缺页留出题的约 2–7%。固定目录在测试预算内没有新增整题收益。
 - **2026-11-29** — [E055](experiments/E055-dedup-time-and-literal-replay/README.md)：**Does not work**（内部小样本）。来源与版本族去重、按明示时间／版本选证据、技术标识字面补槽，均未改变整组找齐。先补可核查的时间、版本与范围字段，再复验明确时间或版本查询。
 - **2026-11-29** — [E056](experiments/E056-blind-faq-enrichment/README.md)：**Does not work**（内部小样本）。不按漏题选页的高频页批量增补，离线前五整组找齐约 −1.4 个百分点（配对 95% 区间 −3.6 至 0）。继续按真实漏题定点补内容。
 - **2026-11-29** — [采纳周环比归因](plans/team-memory-quality/m5-evaluation.md#采纳周环比归因)（内部小样本）。两周应用同一过滤后，去除异常高采纳批次使前 3 次检索的任一参考回执跌幅从约 15.5 收窄至 6.2 个百分点，解释约六成表观跌幅。批次性质和剩余跌幅仍未归因。
+- **2026-11-29** — [E057](experiments/E057-traffic-aware-governance/README.md)：**Does not work**（内部小样本）。按页数已治理的一批长尾空间只占约 0.3% 的搜索请求。改按请求流量选诊断对象。
+- **2026-11-29** — [E058](experiments/E058-query-led-entity-splitting/README.md)：**Does not work**（内部小样本）。高曝光实体按真实问法拆分，实际链接改动很少，线上留出 Top5 持平。
+- **2026-11-29** — [E059](experiments/E059-high-traffic-content-enrichment/README.md)：**Does not work**（内部小样本）。有出处的补问法离线 Top1/3/5 持平，先查已有正确页为何没被召回。
+- **2026-11-29** — [E060](experiments/E060-missing-page-diagnosis/README.md)：**Works**（内部小样本）。已核漏题的金标全部进入冻结 BM25 前两位，历史融合前候选缺失。
+- **2026-11-29** — [E061](experiments/E061-empty-result-bm25-fallback/README.md)：**Works**（内部小样本）。空榜词法补召离线 Top5 约 +4.6 个百分点，逐题零退步。小范围已读回影子配置，实返收益待验。
+- **2026-11-29** — [E062](experiments/E062-real-query-benchmark/README.md)：**Works**（内部小样本）。固定真实问题分层、逐题金标和配对门槛。线上探针基线 Top1 约 43%、Top5 约 80%。
+- **2026-11-29** — [更新路线图](plans/team-memory-quality/README.md)。先验证空结果补召上线与推广，再提高首位命中，随后试验带事实、对象、出处和时间的结构化关系。
 
 ## 数据政策
 

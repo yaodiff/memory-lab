@@ -2,7 +2,7 @@
 
 [中文](07-typed-memory.md) · [Source and paper notes (Chinese)](../docs/agent-memory-deep-reading.md)
 
-Entity governance tells us where a page belongs. An ontology-backed memory also needs to tell us which object a statement refers to, when and where it applies, and what supports it. The existing leaves are a useful navigation layer. The strongest near-term retrieval result came from diagnosing real misses and adding question wording and scope to relevant pages.
+Entity governance tells us where a page belongs. An ontology-backed memory also needs to tell us which object a statement refers to, when and where it applies, and what supports it. The existing leaves are a useful navigation layer. Real misses help decide whether to fill a content gap, recover missing candidates, or improve the order of candidates already present.
 
 ## What the governance work achieved
 
@@ -31,4 +31,15 @@ These observations come from small internal samples.
 
 For a synthetic example, two deployment environments can have different retry policies at the same time. If a source confirms that an upgrade changes the policy in one environment, close the old interval only there and keep it accessible for pre-upgrade questions. The topic organizes the documents, the entity ID names the object, and the statement keeps the policy, scope, and evidence together.
 
-Keep working from real retrieval misses and use a fresh holdout to check each batch. Evaluate model reranking only if reproducible misses with matching-version evidence remain in the pool. Start the entity work with a few types and verifiable dates and versions. Then test explicit historical queries and question-specific navigation against a fixed read budget. The fixed directory added no complete coverage under the tested budgets, and the time/version replay lacked usable fields. [E054](../experiments/E054-entity-drilldown-navigation/README.md) · [E055](../experiments/E055-dedup-time-and-literal-replay/README.md) · [Roadmap](../plans/team-memory-quality/README.md)
+## Beyond entity organization, record the fact, objects, source, and time
+
+Choosing where to curate by page count sent effort to spaces that saw little search traffic. Picking large entities by actual search exposure still yielded few safe link edits and no change in top-five hits on the real-query holdout. Assigning pages to leaves can improve navigation. The next test asks whether relations recorded as individual facts help answer questions. [E057](../experiments/E057-traffic-aware-governance/README.md) · [E058](../experiments/E058-query-led-entity-splitting/README.md)
+
+- **Fact.** Record the predicate, its value, target, or constraint, and the scope where it applies.
+- **Objects.** Use stable IDs and types for both ends of a relation. Aliases help with matching. Leave ambiguous bindings for review.
+- **Source.** Keep the source revision and a pinpoint reference for each fact. Reading the source still requires its existing permissions.
+- **Time.** Track when the evidence arose, when the fact applies, and when it was recorded. Leave unknown times unset. End the prior validity interval only when the source supports replacement for the same object, predicate, and scope.
+
+In a synthetic example, component A starts depending on version two of interface B after a release. Record the direction of the dependency, the environment where it applies, the relevant paragraph in the release notes, and the confirmed start time. If a different environment still uses version one, the two facts can coexist. A historical question leads back to the evidence for the relation valid at that time.
+
+Start with sourced facts about a few easily confused objects. Compare them against ordinary entity navigation with the main ranking and reading budget fixed. Test name collisions, coexisting environments, historical queries, and withdrawn sources. Measure object resolution, applicable facts, readable sources, and incorrect supersession. Start with synthetic controls and a read-only projection. The retrieval roadmap first validates empty-result fallback, then tests first-result quality. [M4 structured relation experiment](../plans/team-memory-quality/m4-structure.md) · [Roadmap](../plans/team-memory-quality/README.md)

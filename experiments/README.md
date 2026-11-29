@@ -60,3 +60,9 @@
 | E054 | [实体下钻导航](E054-entity-drilldown-navigation/README.md) | Inconclusive | 2026-11-29 | [#101](https://github.com/yaodiff/memory-lab/issues/101) |
 | E055 | [来源去重、时间版本与字面补候选](E055-dedup-time-and-literal-replay/README.md) | Does not work | 2026-11-29 | [#101](https://github.com/yaodiff/memory-lab/issues/101) |
 | E056 | [无漏题导向的高频页批量补问法](E056-blind-faq-enrichment/README.md) | Does not work | 2026-11-29 | [#101](https://github.com/yaodiff/memory-lab/issues/101) |
+| E057 | [按页数选治理对象的流量复盘](E057-traffic-aware-governance/README.md) | Does not work | 2026-11-29 | [#103](https://github.com/yaodiff/memory-lab/issues/103) |
+| E058 | [按真实问法拆高曝光大实体](E058-query-led-entity-splitting/README.md) | Does not work | 2026-11-29 | [#103](https://github.com/yaodiff/memory-lab/issues/103) |
+| E059 | [高流量空间的补问法复测](E059-high-traffic-content-enrichment/README.md) | Does not work | 2026-11-29 | [#103](https://github.com/yaodiff/memory-lab/issues/103) |
+| E060 | [逐题诊断召回漏页](E060-missing-page-diagnosis/README.md) | Works | 2026-11-29 | [#103](https://github.com/yaodiff/memory-lab/issues/103) |
+| E061 | [空结果 BM25 补召](E061-empty-result-bm25-fallback/README.md) | Works | 2026-11-29 | [#103](https://github.com/yaodiff/memory-lab/issues/103) |
+| E062 | [真实问题常驻评测集](E062-real-query-benchmark/README.md) | Works | 2026-11-29 | [#103](https://github.com/yaodiff/memory-lab/issues/103) |

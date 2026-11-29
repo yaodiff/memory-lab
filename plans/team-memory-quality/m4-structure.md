@@ -7,11 +7,11 @@
 
 - 目标：个人偏好只对其所有者生效；实体关系有类型并受检查。
 - 退出条件：检索中没有跨用户泄漏；关系的效果在足够长的窗口里测过。
-- 状态：直挂叶比例约 95%。导航回放在固定金标有收益，留出补齐有限，主榜排序没有证实增益。
+- 状态：导航回放的真实留出补齐有限，高曝光实体拆分的线上留出前五持平。转向结构化关系试验。
 
-## 下一步 Task：类型化、写入时绑定与下钻
+## 下一步 Task：带事实、对象、出处和时间的关系
 
-以下扩展 [#26](https://github.com/yaodiff/memory-lab/issues/26) 的关系验证，先用合成对照与只读投影。 [E054 下钻](../../experiments/E054-entity-drilldown-navigation/README.md) · [E055 时间和版本](../../experiments/E055-dedup-time-and-literal-replay/README.md)
+以下扩展 [#26](https://github.com/yaodiff/memory-lab/issues/26) 的关系验证，先用合成对照与只读投影，和普通实体导航做同主榜、同预算的配对比较。 [E054 下钻](../../experiments/E054-entity-drilldown-navigation/README.md) · [E055 时间和版本](../../experiments/E055-dedup-time-and-literal-replay/README.md)
 
 - [ ] **定义小型契约。** 沿用稳定 ID，只选两三类易混对象。声明类型、别名和少量有出处的内在属性。事实保留对象、谓词、值或目标、范围、来源版本及定位、适用版本、发生日、有效区间和记录时间。缺字段维持未知。区分导航边、事实边和取代边。
 - [ ] **验证写入时绑定。** 用同名异物、同物异名、范围缺失、重写覆盖、重试和旧记录验证。唯一匹配才提绑定，模糊留待审；先量触发覆盖、绑定精确率、待审率、来源回读、重复回放一致性。权限不清时回退。
@@ -23,6 +23,7 @@
 - [x] Task：[E044](../../experiments/E044-leaf-coverage-live/README.md)（内部小样本）。生产归叶率约 80.3%→95.0%，必要证据前五找齐没有显著改善。
 - [x] Task：[E045](../../experiments/E045-entity-structure-ranking/README.md)（内部小样本）。四种结构进主榜方法均未过影子门槛，保持离线。四种做法偏保守且触发有限，向量检索使用归叶前快照，生产实体结构目前仅用于关联页、尚未进入主榜候选生成。两段检索复测显示实体扩候选的上限低，后续的规则池内重排也未过线，见 [E049](../../experiments/E049-entity-index-two-stage/README.md) 和 [E053](../../experiments/E053-rule-based-in-pool-reranking/README.md)。
 - [x] Task：[E043](../../experiments/E043-curation-rollout-waves/README.md)（内部小样本）。第二波仅部分范围过闸，第三波候选复核过线后的生产验收仍只覆盖少量计划行。
+- [x] Task：按页数选中的治理批次只占小部分搜索流量，按真实问法拆高曝光大实体也未提高前五命中。 [E057](../../experiments/E057-traffic-aware-governance/README.md) · [E058](../../experiments/E058-query-led-entity-splitting/README.md)
 - [ ] Task：按范围核验归叶与带出处关系，保留逐批读回、冻结探针和回滚门槛。针对导航和写入归属独立衡量收益。
 
 ## Issue：个人偏好按所有者生效（[#25](https://github.com/yaodiff/memory-lab/issues/25)）
