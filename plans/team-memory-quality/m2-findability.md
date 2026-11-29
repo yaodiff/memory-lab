@@ -7,14 +7,17 @@
 
 - 目标：Agent 在做决定的时刻去搜，并且搜到对的页。
 - 退出条件：在真 Agent 上越过事先写好的命中率门槛，且触发率、命中率分开报告。
-- 状态：空结果补召已通过离线对照并做了小范围影子配置读回，实返和真实会话采纳待验。
+- 状态：已合并个人笔记占位修复上线并在自然流量验证首位归零，双无效影子开关已关停且发版后线上复测无回归；首位三臂规则重排均未过线，正推进融合前候选池异步采样与工作日采纳复核。
 
-## 下一步 Task：空结果补召上线与推广、首位命中（[#103](https://github.com/yaodiff/memory-lab/issues/103)）
+## 下一步 Task：空结果补召、首位命中与融合前候选观测（[#103](https://github.com/yaodiff/memory-lab/issues/103) · [#107](https://github.com/yaodiff/memory-lab/issues/107)）
 
 - [x] 来自真实漏题的定点增补曾局部提高整组找齐；高流量范围的新增问法回放没有增益，已有答案可被冻结词法找到。 [E052](../../experiments/E052-targeted-content-enrichment-live/README.md) · [E059](../../experiments/E059-high-traffic-content-enrichment/README.md) · [E060](../../experiments/E060-missing-page-diagnosis/README.md)
 - [x] 空榜补召回放 Top5 约 +4.6 个百分点，逐题零退步。生产代码健康与影子配置读回已有证据。 [E061](../../experiments/E061-empty-result-bm25-fallback/README.md)
-- [ ] 用自然流量验收影子的实际触发、相关性、可见性、错误率及耗时。对无金标而从空变非空的题抽查。按范围决定保留关闭或尝试实返，保留原序与回退开关，实返过门槛后再推广。全量融合目前有逐题丢失，单独复验。
-- [ ] 用常驻题集量首位命中。先筛正确页已在可见前五但未排首位的真实问题，与缺页和缺内容分别判定。固定候选、正文版本、权限和其他排序配置，比较首位救回和丢失，并保护 Top5、整组找齐、错页和延迟。两种规则池内重排已无救回；有新鲜、可复现的同版池内题时再评估模型重排。 [E053](../../experiments/E053-rule-based-in-pool-reranking/README.md) · [E062](../../experiments/E062-real-query-benchmark/README.md)
+- [x] 完成关键词融合 48 小时采纳下降归因（主因为周末超重长程会话引发的辛普森悖论、周末效应及已合并个人笔记置顶 72 小时缺陷），上线笔记过滤与槽位保护修复（自然流量旧笔记占首位由约三成降至 0%），并合入默认关闭的高置信向量保护门控；发版后配对复测无回归。 [E063](../../experiments/E063-bm25-adoption-drop-attribution/README.md) · [E064](../../experiments/E064-merged-note-fix-and-bm25-gate/README.md) · [E069](../../experiments/E069-postdeploy-live-retrieval-recheck/README.md)
+- [x] 首位命中三臂规则重排（来源/版本去重、技术标识补末槽、正文证据段重排及两两组合）离线消融全部未过线，均不进入代码改动。 [E066](../../experiments/E066-top1-rule-rerank-ablation/README.md)
+- [x] 记忆使用规则上线 48 小时未见新偏航或拒用后仍检索反例，会话等权采纳与上周同星期基本持平，维持现有规则。 [E070](../../experiments/E070-memory-use-guidance-48h/README.md)
+- [ ] 完成融合前候选池默认异步日志采样的全量发布与观察，量化「金标已在池但未进前五 / 未到首位」真实上限后再评估更强重排方案。 [E068](../../experiments/E068-pre-fusion-pool-snapshot/README.md)
+- [ ] 用自然流量验收空结果补召影子的实际触发、相关性、可见性、错误率及耗时，按范围决定保留关闭或尝试实返；同时对齐完整工作日自然流量复核关键词融合采纳并决定是否开启高置信保护门控。 [E061](../../experiments/E061-empty-result-bm25-fallback/README.md) · [E064](../../experiments/E064-merged-note-fix-and-bm25-gate/README.md)
 
 ## Issue：线上找齐、预览和跟读（[#99](https://github.com/yaodiff/memory-lab/issues/99)）
 

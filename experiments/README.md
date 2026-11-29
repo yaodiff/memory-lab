@@ -66,3 +66,12 @@
 | E060 | [逐题诊断召回漏页](E060-missing-page-diagnosis/README.md) | Works | 2026-11-29 | [#103](https://github.com/yaodiff/memory-lab/issues/103) |
 | E061 | [空结果 BM25 补召](E061-empty-result-bm25-fallback/README.md) | Works | 2026-11-29 | [#103](https://github.com/yaodiff/memory-lab/issues/103) |
 | E062 | [真实问题常驻评测集](E062-real-query-benchmark/README.md) | Works | 2026-11-29 | [#103](https://github.com/yaodiff/memory-lab/issues/103) |
+| E063 | [关键词融合全量后 48 小时采纳下降归因与门控扫参](E063-bm25-adoption-drop-attribution/README.md) | Works | 2026-11-29 | [#107](https://github.com/yaodiff/memory-lab/issues/107) |
+| E064 | [已合并个人笔记占位修复与关键词融合高置信保护门控](E064-merged-note-fix-and-bm25-gate/README.md) | Works | 2026-11-29 | [#107](https://github.com/yaodiff/memory-lab/issues/107) |
+| E065 | [外部仓作用域守卫与双路检索双影子回收及关停](E065-shadow-guard-and-dual-rrf-shutdown/README.md) | Does not work | 2026-11-29 | [#107](https://github.com/yaodiff/memory-lab/issues/107) |
+| E066 | [首位命中三臂规则重排离线消融](E066-top1-rule-rerank-ablation/README.md) | Does not work | 2026-11-29 | [#107](https://github.com/yaodiff/memory-lab/issues/107) |
+| E067 | [有类型关系前五消歧离线试点与入库试标](E067-typed-relation-pilot-and-ingest/README.md) | Inconclusive | 2026-11-29 | [#107](https://github.com/yaodiff/memory-lab/issues/107) |
+| E068 | [融合前候选池异步采样埋点与离线分析框架](E068-pre-fusion-pool-snapshot/README.md) | Inconclusive | 2026-11-30 | [#107](https://github.com/yaodiff/memory-lab/issues/107) |
+| E069 | [发版与关停影子后线上检索配对复测](E069-postdeploy-live-retrieval-recheck/README.md) | Works | 2026-11-29 | [#107](https://github.com/yaodiff/memory-lab/issues/107) |
+| E070 | [记忆使用规则上线 48 小时只读回收](E070-memory-use-guidance-48h/README.md) | Inconclusive | 2026-11-29 | [#107](https://github.com/yaodiff/memory-lab/issues/107) |
+| E071 | [补引上层会话证据的入库准入 24 小时生产观察](E071-ingest-gate-evidence-24h/README.md) | Inconclusive | 2026-11-30 | [#107](https://github.com/yaodiff/memory-lab/issues/107) |
