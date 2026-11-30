@@ -75,3 +75,11 @@
 | E069 | [发版与关停影子后线上检索配对复测](E069-postdeploy-live-retrieval-recheck/README.md) | Works | 2026-11-29 | [#107](https://github.com/yaodiff/memory-lab/issues/107) |
 | E070 | [记忆使用规则上线 48 小时只读回收](E070-memory-use-guidance-48h/README.md) | Inconclusive | 2026-11-29 | [#107](https://github.com/yaodiff/memory-lab/issues/107) |
 | E071 | [补引上层会话证据的入库准入 24 小时生产观察](E071-ingest-gate-evidence-24h/README.md) | Inconclusive | 2026-11-30 | [#107](https://github.com/yaodiff/memory-lab/issues/107) |
+| E072 | [周报首位采纳下降归因](E072-weekly-top1-attribution/README.md) | Inconclusive | 2026-11-30 | [#109](https://github.com/yaodiff/memory-lab/issues/109) |
+| E073 | [短记录排序与采纳登记双修复](E073-short-note-ranking-and-adoption/README.md) | Works | 2026-11-30 | [#109](https://github.com/yaodiff/memory-lab/issues/109) |
+| E074 | [业界对标与可核验事实单元](E074-atomic-fact-contract/README.md) | Inconclusive | 2026-11-30 | [#109](https://github.com/yaodiff/memory-lab/issues/109) |
+| E075 | [原子事实规则与模型双盲试跑](E075-fact-extraction-pilot/README.md) | Does not work | 2026-11-30 | [#109](https://github.com/yaodiff/memory-lab/issues/109) |
+| E076 | [空结果口径修正与负向指标](E076-empty-result-and-negative-metrics/README.md) | Works | 2026-11-30 | [#109](https://github.com/yaodiff/memory-lab/issues/109) |
+| E077 | [写入侧按模型线路退避](E077-ingest-route-backoff/README.md) | Works | 2026-11-30 | [#109](https://github.com/yaodiff/memory-lab/issues/109) |
+| E078 | [空结果词法补召 24 小时影子回收](E078-empty-fallback-shadow-24h/README.md) | Does not work | 2026-11-30 | [#109](https://github.com/yaodiff/memory-lab/issues/109) |
+| E079 | [关键词融合 24 小时自然流量影子回收](E079-bm25-fusion-shadow-24h/README.md) | Does not work | 2026-11-30 | [#109](https://github.com/yaodiff/memory-lab/issues/109) |
