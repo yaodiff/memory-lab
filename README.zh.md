@@ -138,6 +138,11 @@ docs/              相关工作、CoALA 对照
 - **2026-11-30** — [E068](experiments/E068-pre-fusion-pool-snapshot/README.md)：**Inconclusive**（内部小样本）。落地融合前候选池异步采样埋点（仅存查询哈希与候选结构元数据）及零模型离线分析框架，模拟自检全过；全范围默认一成写日志采样进入灰度推进，真实线上入池上限待全量后回收。
 - **2026-11-30** — [E071](experiments/E071-ingest-gate-evidence-24h/README.md)：**Inconclusive**（内部小样本）。补引上层会话证据的入库准入修复上线 24 小时进程稳定、数十次候选进入补证回流且硬拦大幅减少，但上游外部调用失败仍占主因且暂无法直接关联最终成页版本，保留运行继续观察。
 
+- **2026-11-30** — [E072](experiments/E072-weekly-top1-attribution/README.md) · [E073](experiments/E073-short-note-ranking-and-adoption/README.md)。短记录抢首位约解释周报采纳初值跌幅的一半。排序和采纳登记分别修复，成熟周报收益待验。
+- **2026-11-30** — [E074](experiments/E074-atomic-fact-contract/README.md) · [E075](experiments/E075-fact-extraction-pilot/README.md)。对标公开方案后定义可逐条核验的事实单元，规则和模型均未通过独立验收。
+- **2026-11-30** — [E076](experiments/E076-empty-result-and-negative-metrics/README.md) · [E077](experiments/E077-ingest-route-backoff/README.md)。修正空结果口径，写入按线路退避通过生产短窗验证。实际注入成本与定向纠正仍缺关联。
+- **2026-11-30** — [E078](experiments/E078-empty-fallback-shadow-24h/README.md) · [E079](experiments/E079-bm25-fusion-shadow-24h/README.md)。空结果补召和关键词融合的 24 小时影子均未达放量门槛，继续影子。
+
 ## 数据政策
 
 只用公开数据集，以及在公开开源仓库上合成的会话。不放任何专有代码、会话或文档。文章里的例子都经过改写或是合成的；内部测量只写比例或粗粒度描述，不放原始数据，并注明是我们自己场景下的小样本。

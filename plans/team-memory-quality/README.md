@@ -14,8 +14,8 @@
 
 | 关 | 状态 |
 | --- | --- |
-| 写对 | 源头污染拦截与上层会话补证修复均已上线，24 小时进程稳定且硬拦明显减少；单范围结构化关系元数据试点已上线 |
-| 搜得到 | 已合并个人笔记占位修复上线并经线上复测无回归；双无效影子开关已关停；首位三臂规则重排均未过线，正推进融合前候选池异步采样以量清池内上限 |
+| 写对 | 源头污染拦截与上层会话补证修复均已上线，24 小时进程稳定且硬拦明显减少；写入按线路退避已在生产短窗验证；事实抽取两臂首轮均未过线 |
+| 搜得到 | 已合并个人笔记占位修复上线并经线上复测无回归；双无效影子开关已关停；首位三臂规则重排均未过线，短记录排序和采纳登记已分别修复；两项检索影子均未达放量门槛 |
 | 用得上 | 记忆使用规则 48 小时未见新偏航或拒用后仍检索反例，会话等权采纳基本持平；摘要灰度与真实会话采纳仍待工作日窗口确认 |
 | 少被纠正 | 尚未证实，要等足够长的同口径工作日观察窗口 |
 
@@ -51,17 +51,18 @@
 | Milestone | 状态 | Lab issue（未完成或待验证） | 文件 |
 | --- | --- | --- | --- |
 | [M1 写入质量](https://github.com/yaodiff/memory-lab/milestone/1) | 源头污染拦截与补引上层会话证据修复均已上线，24 小时进程稳定且硬拦大幅减少；单范围结构化关系元数据一周试点已开启。 | [#19](https://github.com/yaodiff/memory-lab/issues/19)、[#20](https://github.com/yaodiff/memory-lab/issues/20) | [m1-write-quality.md](m1-write-quality.md) |
-| [M2 让 Agent 搜得到](https://github.com/yaodiff/memory-lab/milestone/2) | 已合并个人笔记占位修复上线并经线上复测无回归，首位三臂规则重排未过线；正推进融合前候选池采样、空结果补召影子与工作日采纳复核。 | [#21](https://github.com/yaodiff/memory-lab/issues/21)、[#22](https://github.com/yaodiff/memory-lab/issues/22) | [m2-findability.md](m2-findability.md) |
+| [M2 让 Agent 搜得到](https://github.com/yaodiff/memory-lab/milestone/2) | 已合并个人笔记占位修复上线并经线上复测无回归，首位三臂规则重排未过线；空结果补召及关键词融合继续影子，待自然流量补足。 | [#21](https://github.com/yaodiff/memory-lab/issues/21)、[#22](https://github.com/yaodiff/memory-lab/issues/22) | [m2-findability.md](m2-findability.md) |
 | [M3 规范整合与去重](https://github.com/yaodiff/memory-lab/milestone/3) | 仅事件页冷藏已做生产分批，临时绕法改为人工定点补范围，规范整体退出条件仍待验证。 | [#23](https://github.com/yaodiff/memory-lab/issues/23)、[#24](https://github.com/yaodiff/memory-lab/issues/24) | [m3-consolidation.md](m3-consolidation.md) |
 | [M4 结构：个人偏好与实体关系](https://github.com/yaodiff/memory-lab/milestone/4) | 有类型关系离线消歧样本外未过线、排序接入暂缓；单范围入库结构化关系元数据一周试点已上线，待验抽取质量。 | [#25](https://github.com/yaodiff/memory-lab/issues/25)、[#26](https://github.com/yaodiff/memory-lab/issues/26) | [m4-structure.md](m4-structure.md) |
-| [M5 评测与度量](https://github.com/yaodiff/memory-lab/milestone/5) | 常驻真实问题集完成发版后线上配对复测；融合前候选池异步采样与零模型分析框架推进灰度；采纳评估并列会话等权口径。 | [#27](https://github.com/yaodiff/memory-lab/issues/27)、[#28](https://github.com/yaodiff/memory-lab/issues/28)、[#29](https://github.com/yaodiff/memory-lab/issues/29) | [m5-evaluation.md](m5-evaluation.md) |
+| [M5 评测与度量](https://github.com/yaodiff/memory-lab/milestone/5) | 常驻真实问题集完成发版后线上配对复测；融合前候选池异步采样与零模型分析框架推进灰度；采纳评估并列会话等权口径；空结果改按成功且零实返计量。 | [#27](https://github.com/yaodiff/memory-lab/issues/27)、[#28](https://github.com/yaodiff/memory-lab/issues/28)、[#29](https://github.com/yaodiff/memory-lab/issues/29) | [m5-evaluation.md](m5-evaluation.md) |
 | [M6 检索门控](https://github.com/yaodiff/memory-lab/milestone/6) | 事件护栏保留；外部仓守卫与双路检索双影子已关停并验证延迟回落；关键词融合高置信保护门控已发版但默认关闭。 | [#16](https://github.com/yaodiff/memory-lab/issues/16)、[#30](https://github.com/yaodiff/memory-lab/issues/30)、[#31](https://github.com/yaodiff/memory-lab/issues/31) | [m6-retrieval-gating.md](m6-retrieval-gating.md) |
 
 ## 下一轮执行顺序
 
-1. [M5 / M2 融合前候选池采样与工作日复核](m5-evaluation.md)。完成默认全范围异步日志采样上线并量化「金标在池未进前五 / 未到首位」真实上限；按完整工作日自然流量（并列会话等权口径）复核关键词融合采纳，决定是否开启默认关闭的高置信向量保护门控。 [E063](../../experiments/E063-bm25-adoption-drop-attribution/README.md) · [E064](../../experiments/E064-merged-note-fix-and-bm25-gate/README.md) · [E068](../../experiments/E068-pre-fusion-pool-snapshot/README.md)
-2. [M2 空结果补召上线与推广](m2-findability.md)。离线前五命中约 +4.6 个百分点、逐题零退步；验收自然流量下的生产影子触发、相关性与耗时后再逐范围试实返。首位三臂规则重排已证未过线，待池内上限清晰后再评估更强排序信号。 [E061](../../experiments/E061-empty-result-bm25-fallback/README.md) · [E066](../../experiments/E066-top1-rule-rerank-ablation/README.md)
-3. [M4 结构化关系入库质量验收](m4-structure.md)。单范围一周入库元数据试点积累真实版本后，双盲核验事实覆盖率、对象精确率与出处可读性，再在样本外留出集评估是否值得接入排序。 [E067](../../experiments/E067-typed-relation-pilot-and-ingest/README.md) · [本体化记忆与实体治理](../../essays/07-typed-memory.md)
+1. [M5 / M2 先修采纳与空结果口径](m5-evaluation.md)。保留候选池采样，按首位类型和客户端分层，等采纳尾窗成熟后复核两项短记录修复。先采用成功零返回口径，再补实际注入量及可归因纠正。[E072](../../experiments/E072-weekly-top1-attribution/README.md) · [E073](../../experiments/E073-short-note-ranking-and-adoption/README.md) · [E076](../../experiments/E076-empty-result-and-negative-metrics/README.md)
+2. [M2 / M6 保持两项检索影子](m6-retrieval-gating.md)。空结果补召先补自然触发、同请求实返、可见性、相关性和延迟，关键词融合先补足自然改序并复核首位退步。[E078](../../experiments/E078-empty-fallback-shadow-24h/README.md) · [E079](../../experiments/E079-bm25-fusion-shadow-24h/README.md)
+3. [M4 验证原子事实及出处](m4-structure.md)。先补校准金标、原子项覆盖和出处校验，再用独立冻结集双盲验收。两臂首轮均未过线，维持暂停。[E074](../../experiments/E074-atomic-fact-contract/README.md) · [E075](../../experiments/E075-fact-extraction-pilot/README.md)
+4. [M1 观察按线路退避的写入结果](m1-write-quality.md)。短窗已验证延期保护重试额度，继续看延期后恢复、最终成页和其他线路同口径成功率。[E077](../../experiments/E077-ingest-route-backoff/README.md)
 
 [M5 评测](m5-evaluation.md)提供固定真实问题集、配对退步与新鲜盲测。空榜、命中、整组找齐和真实采纳分别报告。
 
