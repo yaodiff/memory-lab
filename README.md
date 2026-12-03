@@ -41,6 +41,7 @@ Each essay is written in Chinese first, with an English version covering the sam
 | 05 | [Finding the right memories from the repository already in view](essays/05-aoci-code.en.md) | [让编码 Agent 从手头的仓库找到相关记忆](essays/05-aoci-code.md) |
 | 06 | [Why did the agent use less memory when the ranking stayed the same?](essays/06-memory-search-previews.en.md) | [排序没变，Agent 为什么少用了记忆？](essays/06-memory-search-previews.md) |
 | 07 | [Entity governance and ontology-backed memory](essays/07-typed-memory.en.md) | [本体化记忆与实体治理](essays/07-typed-memory.md) |
+| 08 | [Curating by page count touched 0.3% of traffic: query-led diagnosis, empty-result BM25 fallback, and a standing real-query benchmark](essays/08-empty-result-fallback.en.md) | [按页数治理只碰到了 0.3% 的流量：真实问法查漏、空结果 BM25 补召与常驻评测](essays/08-empty-result-fallback.md) |
 
 ## Layout
 
