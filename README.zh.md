@@ -143,6 +143,7 @@ docs/              相关工作、CoALA 对照
 - **2026-11-30** — [E074](experiments/E074-atomic-fact-contract/README.md) · [E075](experiments/E075-fact-extraction-pilot/README.md)。对标公开方案后定义可逐条核验的事实单元，规则和模型均未通过独立验收。
 - **2026-11-30** — [E076](experiments/E076-empty-result-and-negative-metrics/README.md) · [E077](experiments/E077-ingest-route-backoff/README.md)。修正空结果口径，写入按线路退避通过生产短窗验证。实际注入成本与定向纠正仍缺关联。
 - **2026-11-30** — [E078](experiments/E078-empty-fallback-shadow-24h/README.md) · [E079](experiments/E079-bm25-fusion-shadow-24h/README.md)。空结果补召和关键词融合的 24 小时影子均未达放量门槛，继续影子。
+- **2026-12-11** — 一周记忆效果指标复盘（**内部小样本，单评委**）：用户纠正里能归因于记忆误导的不到 1%，约八成与记忆无关。主要缺口是该用的记忆没用上（约 4%–7%）：多数是适用页没进入召回，或记忆根本没覆盖那条具体决定，少数是召回了但没照做。主动搜索的首位结果约四成不对口；连续三周的差异只有一到两题，落在同题重跑的波动内，因此改建固定评测集，再判断各项改动的效果。另外发现约六成主动保存抽取后一页都没生成，已改为保底抽取，并补写了历史记录。
 
 ## 数据政策
 
